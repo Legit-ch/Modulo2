@@ -1,0 +1,13 @@
+<form [formGroup]="form">
+	<label for="nombre">Nombre:</label>
+	<input id="nombre" type="text" formControlName="nombre" />
+
+	<label for="edad">Edad:</label>
+	<input id="edad" type="text" formControlName="edad" />
+
+	<button type="submit" [disabled]="form.invalid">Enviar</button>
+</form>
+
+<app-child-event (eventoPersonalizado)="recibirEvento($event)"></app-child-event>
+
+<p *ngIf="mensaje">{{ mensaje }}</p>
